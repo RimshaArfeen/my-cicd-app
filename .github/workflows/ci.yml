@@ -1,0 +1,29 @@
+name: CI
+
+on:                       # when to run
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read          # least access needed
+
+concurrency:              # cancel older runs of the same branch
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7      # download your code
+      - uses: actions/setup-node@v7    # install Node
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci                    # exact install from the lock file
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
