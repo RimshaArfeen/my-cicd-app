@@ -1,6 +1,7 @@
 name: CI
 
 on:                       # when to run
+  workflow_dispatch:
   pull_request:
     branches: [main]
   push:
